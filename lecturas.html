@@ -13,179 +13,257 @@
   <link rel="stylesheet" href="style/historia.css">
   
   <style>
-    body {
-      background-color: #3fa1f1;
-    }
+    * {
+  box-sizing: border-box;
+}
 
-    .banner-introduccion {
-      max-width: 1000px;
-      margin: 30px auto 10px auto;
-      background: rgba(255, 255, 255, 0.95);
-      padding: 25px;
-      border-radius: 8px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-      text-align: center;
-    }
+body {
+  background-color: #3fa1f1;
+}
 
-    .banner-introduccion h2 {
-      color: #1f78b4;
-      font-family: 'Playfair Display', serif;
-      margin-top: 0;
-    }
+/* Estructura de navegación con hamburguesa */
+nav {
+  background: linear-gradient(to right, #002f6c, #0d47a1, #1565c0);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  z-index: 20;
+}
 
-    .grid-container {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 20px;
-      padding: 20px 30px 40px 30px;
-      justify-content: center;
-      max-width: 1200px;
-      margin: 0 auto;
-    }
+.nav-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  width: 100%;
+}
 
-    .grid-item {
-      background-color: #ffffff;
-      padding: 25px;
-      border-radius: 8px;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-      text-align: center;
-      cursor: pointer;
-      width: 240px;
-      min-height: 140px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      transition: transform 0.2s, box-shadow 0.2s;
-      text-decoration: none;
-      box-sizing: border-box;
-    }
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 18px;
+  font-family: 'Open Sans', sans-serif;
+  padding: 15px 20px;
+  cursor: pointer;
+  width: 100%;
+  text-align: center;
+}
 
-    .grid-item:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 6px 15px rgba(0,0,0,0.18);
-    }
+.dropdown:hover .dropdown-content,
+.dropdown:focus-within .dropdown-content,
+.dropdown.open .dropdown-content {
+  display: block;
+}
 
-    .grid-item h3 {
-      color: #1f78b4;
-      margin: 0 0 10px 0;
-      font-size: 1.25em;
-      font-family: 'Playfair Display', serif;
-    }
+.banner-introduccion {
+  max-width: 1000px;
+  margin: 30px auto 10px auto;
+  background: rgba(255, 255, 255, 0.95);
+  padding: 25px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  text-align: center;
+}
 
-    .grid-item p {
-      font-size: 13px;
-      color: #666;
-      margin: 0;
-      line-height: 1.4;
-      font-family: 'Open Sans', sans-serif;
-    }
+.banner-introduccion h2 {
+  color: #1f78b4;
+  font-family: 'Playfair Display', serif;
+  margin-top: 0;
+}
 
-    .grid-item-especial {
-      background-color: #f0f7ff;
-      border: 2px solid #1f78b4;
-    }
-    
-    .grid-item-especial h3 { color: #15527c; }
-    .grid-item-especial p { color: #2c5282; font-weight: 600; }
+.grid-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 20px 30px 40px 30px;
+  justify-content: center;
+  max-width: 1200px;
+  margin: 0 auto;
+}
 
-    /* Estilos del aviso emergente (Modal) */
-    .modal-overlay {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background-color: rgba(0, 0, 0, 0.6);
-      backdrop-filter: blur(4px);
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      z-index: 9999;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.3s ease;
-    }
+.grid-item {
+  background-color: #ffffff;
+  padding: 25px;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  cursor: pointer;
+  width: 240px;
+  min-height: 140px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  transition: transform 0.2s, box-shadow 0.2s;
+  text-decoration: none;
+}
 
-    .modal-overlay.active {
-      opacity: 1;
-      pointer-events: auto;
-    }
+.grid-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.18);
+}
 
-    .modal-content {
-      background-color: #ffffff;
-      padding: 30px;
-      border-radius: 12px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
-      max-width: 450px;
-      width: 90%;
-      text-align: center;
-      box-sizing: border-box;
-      transform: scale(0.8);
-      transition: transform 0.3s ease;
-    }
+.grid-item h3 {
+  color: #1f78b4;
+  margin: 0 0 10px 0;
+  font-size: 1.25em;
+  font-family: 'Playfair Display', serif;
+}
 
-    .modal-overlay.active .modal-content {
-      transform: scale(1);
-    }
+.grid-item p {
+  font-size: 13px;
+  color: #666;
+  margin: 0;
+  line-height: 1.4;
+  font-family: 'Open Sans', sans-serif;
+}
 
-    .modal-icon {
-      font-size: 2.5em;
-      margin-bottom: 10px;
-    }
+.grid-item-especial {
+  background-color: #f0f7ff;
+  border: 2px solid #1f78b4;
+}
 
-    .modal-content h3 {
-      font-family: 'Playfair Display', serif;
-      color: #1f78b4;
-      margin-top: 0;
-      font-size: 1.6em;
-    }
+.grid-item-especial h3 {
+  color: #15527c;
+}
 
-    .modal-content p {
-      font-family: 'Open Sans', sans-serif;
-      font-size: 15px;
-      color: #444;
-      line-height: 1.6;
-      margin: 15px 0;
-    }
+.grid-item-especial p {
+  color: #2c5282;
+  font-weight: 600;
+}
 
-    .modal-btn {
-      background-color: #1f78b4;
-      color: white;
-      border: none;
-      padding: 12px 25px;
-      font-size: 14px;
-      font-family: 'Open Sans', sans-serif;
-      font-weight: bold;
-      border-radius: 6px;
-      cursor: pointer;
-      transition: background-color 0.2s;
-      width: 100%;
-      margin-top: 10px;
-    }
+/* Estilos del aviso emergente (Modal) */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
 
-    .modal-btn:hover {
-      background-color: #15527c;
-    }
+.modal-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
 
-    @media (max-width: 768px) {
-      .banner-introduccion {
-        margin: 15px 10px !important;
-        padding: 15px;
-      }
+.modal-content {
+  background-color: #ffffff;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+  max-width: 450px;
+  width: 90%;
+  text-align: center;
+  transform: scale(0.8);
+  transition: transform 0.3s ease;
+}
 
-      .grid-container {
-        padding: 10px 15px 30px 15px !important;
-        flex-direction: column; 
-        align-items: center;
-      }
+.modal-overlay.active .modal-content {
+  transform: scale(1);
+}
 
-      .grid-item {
-        width: 100% !important; 
-        max-width: 420px; 
-        min-height: auto;
-        padding: 20px;
-      }
-    }
+.modal-icon {
+  font-size: 2.5em;
+  margin-bottom: 10px;
+}
+
+.modal-content h3 {
+  font-family: 'Playfair Display', serif;
+  color: #1f78b4;
+  margin-top: 0;
+  font-size: 1.6em;
+}
+
+.modal-content p {
+  font-family: 'Open Sans', sans-serif;
+  font-size: 15px;
+  color: #444;
+  line-height: 1.6;
+  margin: 15px 0;
+}
+
+.modal-nota {
+  color: #666 !important;
+  font-size: 13.5px !important;
+  border-top: 1px dashed #ddd;
+  padding-top: 12px;
+}
+
+.modal-btn {
+  background-color: #1f78b4;
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  font-size: 14px;
+  font-family: 'Open Sans', sans-serif;
+  font-weight: bold;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  width: 100%;
+  margin-top: 10px;
+}
+
+.modal-btn:hover {
+  background-color: #15527c;
+}
+
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  nav a {
+    display: block;
+    width: 100%;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    text-align: center;
+  }
+
+  .dropdown-content {
+    position: static;
+    width: 100%;
+    background: linear-gradient(to bottom, #00224e, #0d47a1);
+  }
+
+  .banner-introduccion {
+    margin: 15px 10px !important;
+    padding: 15px;
+  }
+
+  .grid-container {
+    padding: 10px 15px 30px 15px !important;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .grid-item {
+    width: 100% !important;
+    max-width: 420px;
+    min-height: auto;
+    padding: 20px;
+  }
+}
   </style>
 
   <!-- Scripts diferidos con 'defer' para rendimiento móvil -->
@@ -217,6 +295,10 @@
     </header>
 
     <nav>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menú">
+        ☰ Menú
+      </button>
+      
       <a href="index.html">Inicio</a>
       <a href="oficina.html">Oficina</a>
       <div class="dropdown">
@@ -259,31 +341,20 @@
   </div>
 
   <div class="grid-container">
-    
-    <a id="link-lecturas" target="_blank" class="grid-item">
-      <h3>📖 Lecturas Dominicales</h3>
-      <p>Consulta las Sagradas Escrituras y el Evangelio de este domingo. ➔</p>
-    </a>
-    
-    <a id="link-misa11" target="_blank" class="grid-item">
-      <h3>🎶 Misa 11:00 AM</h3>
-      <p>Cantos dominicales preparados por el Coro Asunción de María. ➔</p>
-    </a>
+      <a id="link-lecturas" target="_blank" rel="noopener noreferrer" class="grid-item">
+        <h3>📖 Lecturas 12 de diciembre</h3>
+        <p>Consulta las Sagradas Escrituras y el Evangelio de este día. ➔</p>
+      </a>
 
-    <a id="link-misa1" target="_blank" class="grid-item">
-      <h3>🎶 Misa 1:00 PM</h3>
-      <p>Cantos dominicales preparados por el Coro SOS. ➔</p>
-    </a>
+      <a id="link-especiales" target="_blank" rel="noopener noreferrer" class="grid-item grid-item-especial">
+        <h3>✨ Cantos Misa a Santa María de Guadalupe</h3>
+        <p>Cantos para Solemnidades, y Fiestas Patronales. ➔</p>
+      </a>
 
-    <a id="link-misa6" target="_blank" class="grid-item">
-      <h3>🎶 Misa 6:00 PM</h3>
-      <p>Cantos dominicales preparados por el Coro Kyrios. ➔</p>
-    </a>
-
-    <a id="link-especiales" target="_blank" class="grid-item grid-item-especial">
-      <h3>✨ Misas Especiales</h3>
-      <p>Cantos para Solemnidades, y Fiestas Patronales. ➔</p>
-    </a>
+      <a id="link-misa11" target="_blank" rel="noopener noreferrer" class="grid-item">
+        <h3>🎶 Cantos Serenata</h3>
+        <p>Los 3 coros prepararon cantos para ofrecerle serenata a Santa María de Guadalupe. ➔</p>
+      </a>
 
   </div>
 
