@@ -362,46 +362,7 @@ nav {
     <p>&copy; 2026 Parroquia Asunción de María | Lecturas y Cantos Dominicales</p>
   </footer>
 
-  <script>
-    document.addEventListener("DOMContentLoaded", () => {
-      // 1. Lógica del Aviso Emergente
-      const modal = document.getElementById("avisoModal");
-      const btnCerrar = document.getElementById("cerrarModal");
-
-      if (modal && btnCerrar) {
-        modal.classList.add("active");
-        btnCerrar.addEventListener("click", () => {
-          modal.classList.remove("active");
-        });
-      }
-
-      // 2. Vinculación robusta con Supabase
-      function conectarEnlaces() {
-        if (typeof supabaseClient !== "undefined" && supabaseClient.supabaseUrl) {
-          const urlBaseSupabase = supabaseClient.supabaseUrl; 
-          const bucketName = "cantos-dominicales";
-          
-          // Refresco de caché por día YYYY-MM-DD
-          const hoy = new Date().toISOString().split('T')[0];
-          const antiparasitoCache = `?v=${hoy}`;
-          
-          const storageUrl = `${urlBaseSupabase}/storage/v1/object/public/${bucketName}`;
-
-          if (document.getElementById("link-lecturas")) {
-            document.getElementById("link-lecturas").href = `${storageUrl}/lecturas_dominicales.pdf${antiparasitoCache}`;
-            document.getElementById("link-misa11").href  = `${storageUrl}/cantos_misa_11am.pdf${antiparasitoCache}`;
-            document.getElementById("link-misa1").href   = `${storageUrl}/cantos_misa_1pm.pdf${antiparasitoCache}`;
-            document.getElementById("link-misa6").href   = `${storageUrl}/cantos_misa_6pm.pdf${antiparasitoCache}`;
-            document.getElementById("link-especiales").href = `${storageUrl}/cantos_misas_especiales.pdf${antiparasitoCache}`;
-          }
-        } else {
-          // Reintento en segundo plano en caso de red móvil lenta
-          setTimeout(conectarEnlaces, 300);
-        }
-      }
-
-      conectarEnlaces();
-    });
-  </script>
+  <script src="js/lecturas.js" defer></script>
+  
 </body>
 </html>
