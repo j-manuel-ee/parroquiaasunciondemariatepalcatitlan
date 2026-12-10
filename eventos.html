@@ -520,33 +520,112 @@
       }
     }
 
-    function getLiturgicalSeason(date) {
-      const year = date.getFullYear();
-      const cuaresmaStart = new Date(year, 1, 18);
-      const laetare = new Date(year, 2, 15);
-      const cuaresmaEnd = new Date(year, 2, 28);
-      const semanaSanta = [new Date(year, 2, 29), new Date(year, 3, 4)];
-      const pascua = [new Date(year, 3, 5), new Date(year, 4, 23)];
-      const pentecostes = new Date(year, 4, 24);
-      const corpus = new Date(year, 5, 4);
-      const adviento = [[new Date(year, 10, 29), new Date(year, 11, 12)], [new Date(year, 11, 14), new Date(year, 11, 24)]];
-      const gaudete = new Date(year, 11, 13);
-      const navidadStart = new Date(year - 1, 11, 25); 
-      const navidadEnd = new Date(year, 0, 11); 
-      const asuncion = new Date(year, 7, 15);
+    function getEasterSunday(year) {
+  // Algoritmo de Pascua gregoriana (Anonymous Gregorian algorithm)
+  const a = year % 19;
+  const b = Math.floor(year / 100);
+  const c = year % 100;
+  const d = Math.floor(b / 4);
+  const e = b % 4;
+  const f = Math.floor((b + 8) / 25);
+  const g = Math.floor((b - f + 1) / 3);
+  const h = (19 * a + b - d - g + 15) % 30;
+  const i = Math.floor(c / 4);
+  const k = c % 4;
+  const l = (32 + 2 * e + 2 * i - h - k) % 7;
+  const m = Math.floor((a + 11 * h + 22 * l) / 451);
+  const month = Math.floor((h + l - 7 * m + 114) / 31) - 1; // 0-indexed (2 = marzo, 3 = abril)
+  const day = ((h + l - 7 * m + 114) % 31) + 1;
+  return new Date(year, month, day);
+}
 
-      if (+date === +laetare) return "laetare";
-      if (date >= cuaresmaStart && date <= cuaresmaEnd) return "cuaresma";
-      if (date >= semanaSanta[0] && date <= semanaSanta[1]) return "semanaSanta";
-      if (date >= pascua[0] && date <= pascua[1]) return "pascua";
-      if (+date === +pentecostes) return "pentecostes";
-      if (+date === +corpus) return "corups";
-      if (+date === +gaudete) return "gaudete";
-      if ((date >= adviento[0][0] && date <= adviento[0][1]) || (date >= adviento[1][0] && date <= adviento[1][1])) return "adviento";
-      if (date >= navidadStart && date <= navidadEnd) return "navidad";
-      if (+date === +asuncion) return "maria";
-      return "tiempo-comun";
-    }
+function addDays(date, days) {
+  return new Date(date.getFullYear(), date.getMonth(), date.getDate() + days);
+}
+
+function isSameDay(d1, d2) {
+  return (
+    d1.getFullYear() === d2.getFullYear() &&
+    d1.getMonth() === d2.getMonth() &&
+    d1.getDate() === d2.getDate()
+  );
+}
+
+function isBetweenInclusive(target, start, end) {
+  return target >= start && target <= end;
+}
+
+function getLiturgicalSeason(inputDate = new Date()) {
+  const date = new Date(
+    inputDate.getFullYear(),
+    inputDate.getMonth(),
+    inputDate.getDate()
+  );
+  const year = date.getFullYear();
+
+  // Pascua y tiempos dependientes
+  const easter = getEasterSunday(year);
+  const ashWednesday = addDays(easter, -46); // Miércoles de Ceniza
+  const laetareSunday = addDays(easter, -21); // 4.º domingo de Cuaresma
+  const palmSunday = addDays(easter, -7); // Domingo de Ramos
+  const goodFriday = addDays(easter, -2); // Viernes Santo (cierre habitual de Semana Santa)
+  const easterEnd = addDays(easter, 49); // Domingo de Pentecostés (fin de los 50 días de Pascua)
+  const pentecostSunday = easterEnd;
+  // Corpus Christi: jueves tras Trinidad (domingo + 60 días) o domingo siguiente (domingo + 63 días)
+  const corpusChristi = addDays(easter, 63);
+
+  // Adviento: inicia el domingo más cercano al 30 de noviembre (entre el 27 de nov y el 3 de dic)
+  const nov30 = new Date(year, 10, 30);
+  const dayOfWeekNov30 = nov30.getDay(); // 0 = domingo
+  const offsetToClosestSunday =
+    dayOfWeekNov30 <= 3 ? -dayOfWeekNov30 : 7 - dayOfWeekNov30;
+  const adventStart = addDays(nov30, offsetToClosestSunday);
+  const gaudeteSunday = addDays(adventStart, 14); // 3.er domingo de Adviento
+  const christmasEve = new Date(year, 11, 24);
+
+  // Navidad: 25 de diciembre hasta el 11 de enero (o Bautismo del Señor)
+  const dec25 = new Date(year, 11, 25);
+  const jan1 = new Date(year, 0, 1);
+  const jan11 = new Date(year, 0, 11);
+
+  // Solemnidades / fiestas puntuales (ajusta prioridad según necesites)
+  const assumption = new Date(year, 7, 15); // 15 de agosto (Asunción)
+
+  // 1. Navidad (incluye 25-31 dic del año actual y 1-11 ene del año actual)
+  if (isBetweenInclusive(date, dec25, new Date(year, 11, 31))) {
+    return "navidad";
+  }
+  if (isBetweenInclusive(date, jan1, jan11)) {
+    return "navidad";
+  }
+
+  // 2. Domingos especiales y fechas clave
+  if (isSameDay(date, laetareSunday)) return "laetare";
+  if (isSameDay(date, pentecostSunday)) return "pentecostes";
+  if (isSameDay(date, corpusChristi)) return "corpus";
+  if (isSameDay(date, gaudeteSunday)) return "gaudete";
+  if (isSameDay(date, assumption)) return "maria";
+
+  // 3. Cuaresma y Semana Santa
+  if (isBetweenInclusive(date, ashWednesday, addDays(palmSunday, -1))) {
+    return "cuaresma";
+  }
+  if (isBetweenInclusive(date, palmSunday, goodFriday)) {
+    return "semanaSanta";
+  }
+
+  // 4. Tiempo Pascual (Sábado Santo/Pascua hasta Pentecostés)
+  if (isBetweenInclusive(date, easter, easterEnd)) {
+    return "pascua";
+  }
+
+  // 5. Adviento (desde el 1.er domingo de Adviento hasta el 24 de diciembre)
+  if (isBetweenInclusive(date, adventStart, christmasEve)) {
+    return "adviento";
+  }
+
+  return "tiempo-comun";
+}
 
     function generateCalendar() {
       const today = new Date();
