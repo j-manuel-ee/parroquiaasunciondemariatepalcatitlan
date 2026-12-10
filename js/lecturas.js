@@ -7,6 +7,7 @@ document.addEventListener('DOMContentLoaded', () => {
     menuToggle.addEventListener('click', () => {
       const isActive = navLinks.classList.toggle('active');
       menuToggle.setAttribute('aria-expanded', String(isActive));
+      menuToggle.setAttribute('aria-label', isActive ? 'Cerrar menú' : 'Abrir menú');
       menuToggle.textContent = isActive ? '✕ Cerrar' : '☰ Menú';
     });
   }
@@ -21,7 +22,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     trigger.addEventListener('click', (e) => {
-      if (window.innerWidth <= 768) {
+      if (window.innerWidth <= 768 || trigger.getAttribute('href') === '#') {
         e.preventDefault();
         const isOpen = dropdown.classList.toggle('open');
         setExpanded(isOpen);
@@ -46,10 +47,24 @@ document.addEventListener('DOMContentLoaded', () => {
   const modal = document.getElementById('avisoModal');
   const btnCerrar = document.getElementById('cerrarModal');
 
+  const cerrarAviso = () => {
+    if (modal) modal.classList.remove('active');
+  };
+
   if (modal && btnCerrar) {
     modal.classList.add('active');
-    btnCerrar.addEventListener('click', () => {
-      modal.classList.remove('active');
+    btnCerrar.addEventListener('click', cerrarAviso);
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        cerrarAviso();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal.classList.contains('active')) {
+        cerrarAviso();
+      }
     });
   }
 
@@ -90,3 +105,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   conectarEnlaces();
 });
+```[cite: 1]
+
+¿Estabas notando algún fallo adicional en los enlaces de los PDFs o en los estilos de `style/historia.css`?
