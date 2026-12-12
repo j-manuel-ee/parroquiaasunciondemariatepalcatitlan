@@ -73,8 +73,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const MAX_REINTENTOS = 15;
 
   function conectarEnlaces() {
-    if (typeof supabaseClient !== 'undefined' && supabaseClient.supabaseUrl) {
-      const urlBaseSupabase = supabaseClient.supabaseUrl;
+    const urlBaseSupabase =
+      (typeof supabaseClient !== 'undefined' && supabaseClient.supabaseUrl) ||
+      (typeof SUPABASE_URL !== 'undefined' ? SUPABASE_URL : null);
+
+    if (urlBaseSupabase) {
       const bucketName = 'cantos-dominicales';
 
       // Refresco de caché por día YYYY-MM-DD
@@ -100,11 +103,10 @@ document.addEventListener('DOMContentLoaded', () => {
     } else if (reintentosSupabase < MAX_REINTENTOS) {
       reintentosSupabase += 1;
       setTimeout(conectarEnlaces, 300);
+    } else {
+      console.warn('No se pudo obtener la URL de Supabase para los enlaces de lecturas.');
     }
   }
 
   conectarEnlaces();
 });
-```[cite: 1]
-
-¿Estabas notando algún fallo adicional en los enlaces de los PDFs o en los estilos de `style/historia.css`?
