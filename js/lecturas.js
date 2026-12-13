@@ -68,7 +68,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 2. Enlaces directos a Supabase Storage en nueva pestaña
+  // 2. Vinculación directa con Supabase Storage en nueva pestaña
   let reintentosSupabase = 0;
   const MAX_REINTENTOS = 20;
 
@@ -80,6 +80,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (urlBaseSupabase) {
       const bucketName = 'cantos-dominicales';
       const hoy = new Date().toISOString().split('T')[0];
+      const antiparasitoCache = `?v=${hoy}`;
       const storageUrl = `${urlBaseSupabase}/storage/v1/object/public/${bucketName}`;
 
       const enlaces = {
@@ -93,7 +94,7 @@ document.addEventListener('DOMContentLoaded', () => {
       Object.entries(enlaces).forEach(([id, archivo]) => {
         const el = document.getElementById(id);
         if (el) {
-          el.href = `${storageUrl}/${archivo}?v=${hoy}`;
+          el.href = `${storageUrl}/${archivo}${antiparasitoCache}`;
           el.target = '_blank';
           el.rel = 'noopener noreferrer';
         }
@@ -102,7 +103,7 @@ document.addEventListener('DOMContentLoaded', () => {
       reintentosSupabase += 1;
       setTimeout(conectarEnlaces, 300);
     } else {
-      console.warn('No se detectó supabaseClient ni SUPABASE_URL.');
+      console.warn('No se pudo obtener la URL de Supabase para los enlaces de lecturas.');
     }
   }
 
