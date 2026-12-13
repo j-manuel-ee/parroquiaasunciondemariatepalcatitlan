@@ -68,19 +68,18 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 2. Vinculación robusta con Supabase
+  // 2. Enlaces directos a Supabase Storage en nueva pestaña
   let reintentosSupabase = 0;
-  const MAX_REINTENTOS = 15;
+  const MAX_REINTENTOS = 20;
 
   function conectarEnlaces() {
-    if (typeof supabaseClient !== 'undefined' && supabaseClient.supabaseUrl) {
-      const urlBaseSupabase = supabaseClient.supabaseUrl;
+    const urlBaseSupabase =
+      (typeof supabaseClient !== 'undefined' && supabaseClient.supabaseUrl) ||
+      (typeof SUPABASE_URL !== 'undefined' ? SUPABASE_URL : null);
+
+    if (urlBaseSupabase) {
       const bucketName = 'cantos-dominicales';
-
-      // Refresco de caché por día YYYY-MM-DD
       const hoy = new Date().toISOString().split('T')[0];
-      const antiparasitoCache = `?v=${hoy}`;
-
       const storageUrl = `${urlBaseSupabase}/storage/v1/object/public/${bucketName}`;
 
       const enlaces = {
@@ -94,16 +93,18 @@ document.addEventListener('DOMContentLoaded', () => {
       Object.entries(enlaces).forEach(([id, archivo]) => {
         const el = document.getElementById(id);
         if (el) {
-          el.href = `${storageUrl}/${archivo}${antiparasitoCache}`;
+          el.href = `${storageUrl}/${archivo}?v=${hoy}`;
+          el.target = '_blank';
+          el.rel = 'noopener noreferrer';
         }
       });
     } else if (reintentosSupabase < MAX_REINTENTOS) {
       reintentosSupabase += 1;
       setTimeout(conectarEnlaces, 300);
+    } else {
+      console.warn('No se detectó supabaseClient ni SUPABASE_URL.');
     }
   }
 
   conectarEnlaces();
 });
-
-¿Estabas notando algún fallo adicional en los enlaces de los PDFs o en los estilos de `style/historia.css`?
