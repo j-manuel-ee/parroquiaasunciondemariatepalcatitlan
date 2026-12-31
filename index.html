@@ -1,12 +1,11 @@
-<!-- Esperando que funcione -->
 <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Parroquia Asunción de María</title>
-  <link rel="icon" type="image/png" href="/imagen/favicon.png?v=1.1">
-  
+  <link rel="icon" type="image/png" href="../imagen/favicon.png?v=1">
+
   <!-- Optimización de conexión a Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,7 +28,7 @@
       justify-content: space-between;
       flex-wrap: wrap;
     }
- 
+
     .header-left {
       display: flex;
       align-items: center;
@@ -152,7 +151,7 @@
 
     /* Estilos del aviso emergente */
     .aviso {
-      display: flex;
+      display: none;
       position: fixed;
       top: 0;
       left: 0;
@@ -161,7 +160,7 @@
       background: rgba(0, 0, 0, 0.7);
       justify-content: center;
       align-items: center;
-      z-index: 1000;
+      z-index: 9999;
       animation: fadeIn 0.5s ease-in-out;
     }
 
@@ -170,8 +169,8 @@
       padding: 30px;
       text-align: center;
       border-radius: 15px;
-      max-width: 400px;
-      width: 100%;
+      max-width: 420px;
+      width: 90%;
       box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
       box-sizing: border-box;
     }
@@ -226,15 +225,19 @@
     }
 
     @keyframes bounce {
-      0%, 20%, 50%, 80%, 100% {
-        transform: translateY(0);
-      }
-      40% {
-        transform: translateY(-18px);
-      }
-      60% {
-        transform: translateY(-10px);
-      }
+      0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+      40% { transform: translateY(-18px); }
+      60% { transform: translateY(-10px); }
+    }
+
+    #fireworksCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 10000;
     }
 
     footer {
@@ -311,12 +314,12 @@
         width: 90%;
         padding: 20px;
       }
-      
+
       .aviso p {
         font-size: 15px;
       }
     }
-  
+
     /* ===== Anuncios emergentes dinámicos (reutilizan .aviso / .aviso-contenido) ===== */
     .anuncio-contenido { max-width: 460px; max-height: 90vh; overflow-y: auto; }
     .anuncio-contador { font-size: 13px; color: #777; margin: 0 0 10px; }
@@ -328,66 +331,72 @@
     .anuncio-contenido button:focus-visible, .anuncio-contenido a:focus-visible { outline: 3px solid #1976d2; outline-offset: 2px; }
     @media (prefers-reduced-motion: reduce) { .anuncio-contenido .bouncing-button { animation: none; } }
   </style>
-  <script>
-    function cerrarAviso() {
-      document.getElementById('aviso').style.display = 'none';
-    }
-  </script>
 </head>
 <body>
+  <canvas id="fireworksCanvas"></canvas>
 
-    <header>
-      <div class="header-left">
-          <img src="imagen/logo_asun.png" alt="Logo Parroquia">
-        </div>
-        <div class="header-text">
-          <h1>Parroquia Asunción de María</h1>
-          <p>Industrial, Gustavo A. Madero, Ciudad de México</p>
-        </div>
-    </header>
+  <header>
+    <div class="header-left">
+      <img src="imagen/logo_asun.png" alt="Logo Parroquia">
+    </div>
+    <div class="header-text">
+      <h1>Parroquia Asunción de María</h1>
+      <p>Industrial, Gustavo A. Madero, Ciudad de México</p>
+    </div>
+  </header>
 
-    <nav>
-      <a href="index.html">Inicio</a>
-      <a href="oficina.html">Oficina</a>
-      <div class="dropdown">
-        <a>Historia ▾</a>
-        <div class="dropdown-content">
-          <a href="historia.html">Parroquia</a>
-          <a href="histAsun.html">Asunción de María</a>
-        </div>
+  <nav>
+    <a href="index.html">Inicio</a>
+    <a href="oficina.html">Oficina</a>
+    <div class="dropdown">
+      <a>Historia ▾</a>
+      <div class="dropdown-content">
+        <a href="historia.html">Parroquia</a>
+        <a href="histAsun.html">Asunción de María</a>
       </div>
-      <div class="dropdown">
-          <a>Eventos ▾</a>
-          <div class="dropdown-content">
-            <a href="eventos.html">Calendario Mensual</a>
-            <a href="eventosEspeciales.html">Eventos Especiales</a>
-          </div>
-        </div>
-        <a href="grupos.html">Grupos Parroquiales</a>
-        <a href="mision.html">Misión</a>
-        <a href="contacto.html">Contacto</a>
-        <a href="vaticanNews.html">Vatican News</a>
-        <a href="foro.html">Foro de Opiniones</a>
-        <a href="lecturas.html">Lecturas y Cantos Dominicales</a>
-        <a href="transmisiones.html">En Vivo</a>
-        <div class="dropdown">
-          <a>Acceso ▾</a>
-          <div class="dropdown-content">
-            <a href="coordinadorLogin.html">Coordinador</a>
-            <a href="adminLogin.html">Administrador</a>
-        </div>
+    </div>
+    <div class="dropdown">
+      <a>Eventos ▾</a>
+      <div class="dropdown-content">
+        <a href="eventos.html">Calendario Mensual</a>
+        <a href="eventosEspeciales.html">Eventos Especiales</a>
       </div>
-    </nav>
+    </div>
+    <a href="grupos.html">Grupos Parroquiales</a>
+    <a href="mision.html">Misión</a>
+    <a href="contacto.html">Contacto</a>
+    <a href="vaticanNews.html">Vatican News</a>
+    <a href="foro.html">Foro de Opiniones</a>
+    <a href="lecturas.html">Lecturas y Cantos Dominicales</a>
+    <a href="transmisiones.html">En Vivo</a>
+    <div class="dropdown">
+      <a>Acceso ▾</a>
+      <div class="dropdown-content">
+        <a href="coordinadorLogin.html">Coordinador</a>
+        <a href="adminLogin.html">Administrador</a>
+      </div>
+    </div>
+  </nav>
 
   <div class="hero">
     <div class="hero-text">"Un lugar de fe, tradición y comunidad"</div>
   </div>
 
+  <!-- AVISO CUENTA REGRESIVA -->
+  <div id="aviso1" class="aviso" role="dialog" aria-modal="true" aria-label="Cuenta regresiva de Año Nuevo">
+    <div class="aviso-contenido">
+      <img src="imagen/anionuevo2027.jpg" style="max-width:100%;" alt="Año Nuevo">
+      <p>Año Nuevo:</p>
+      <h3 id="cuentaRegresiva" style="margin-top: 10px; color: black;"></h3>
+      <button type="button" onclick="cerrarAviso1()">Cerrar</button>
+    </div>
+  </div>
+
   <div class="container">
     <h2>¡Bienvenidos!</h2>
     <p class="historia">
-      ¡Bienvenidos, hermanos y hermanas de la Parroquia de la Asunción de María Tepalcatitlán! 
-      Aquí les compartimos, con el cariño de nuestra comunidad, una cálida presentación de “nuestra casita espiritual” en la 
+      ¡Bienvenidos, hermanos y hermanas de la Parroquia de la Asunción de María Tepalcatitlán!
+      Aquí les compartimos, con el cariño de nuestra comunidad, una cálida presentación de “nuestra casita espiritual” en la
       Colonia Industrial:
     </p>
   </div>
@@ -395,7 +404,7 @@
   <div class="container">
     <h2>¿Quiénes somos?</h2>
     <p class="historia">
-      Somos una comunidad con raíces en el antiguo pueblo de Tepalcatitlán. Aquí, donde hace siglos hubo una capilla dedicada a Santa María, 
+      Somos una comunidad con raíces en el antiguo pueblo de Tepalcatitlán. Aquí, donde hace siglos hubo una capilla dedicada a Santa María,
       hoy se alza nuestra parroquia, testigo vivo de la historia y la fe que nos une.
     </p>
   </div>
@@ -415,11 +424,11 @@
   <div class="container">
     <h2>¡Te esperamos con los brazos abiertos en la Parroquia de la Asunción de María Tepalcatitlán!</h2>
     <p class="historia">
-      Desde este espacio abierto y vivo, te invitamos a unirte a nuestra misión: participar en nuestras celebraciones, actividades y proyectos. 
+      Desde este espacio abierto y vivo, te invitamos a unirte a nuestra misión: participar en nuestras celebraciones, actividades y proyectos.
       Aquí, cada historia cuenta, cada voz suma y cada corazón encuentra un lugar.
     </p>
   </div>
-        
+
   <div class="container">
     <h2>Ubicación</h2>
     <p class="historia">
@@ -427,7 +436,7 @@
     </p>
     <p><strong>Teléfono:</strong> 55 5557 4812</p>
     <p><strong>Que nuestra Madre, Asunta al Cielo, continúe protegiendo y guiando a nuestra comunidad. Amén.</strong></p>
-        
+
     <h2>Galería</h2>
     <div class="galeria">
       <img src="imagen/parroquia.png" alt="Imagen 1" loading="lazy">
@@ -442,6 +451,105 @@
     <!-- Se agrega loading="lazy" para evitar bloqueo en datos celulares -->
     <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3762.397843518592!2d-99.1270693!3d19.4760285!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85d1f90b4367bbc3%3A0xd2caa35576a999cf!2sParroquia%20de%20la%20Asunci%C3%B3n%20de%20Mar%C3%ADa!5e0!3m2!1ses!2smx!4v1618864105453!5m2!1ses!2smx" loading="lazy"></iframe>
   </footer>
+
+  <script>
+    const fechaObjetivo = new Date("January 1, 2027 00:00:00").getTime();
+    const contador = document.getElementById("cuentaRegresiva");
+    const canvas = document.getElementById("fireworksCanvas");
+    const ctx = canvas.getContext("2d");
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    resizeCanvas();
+    window.addEventListener("resize", resizeCanvas);
+
+    let fireworksActive = false;
+    let particles = [];
+
+    function crearFuegoArtificial() {
+      const x = Math.random() * canvas.width;
+      const y = Math.random() * canvas.height * 0.5;
+      const colores = ["#ff0000", "#ffff00", "#00ffea", "#ff00ff", "#00ff00"];
+
+      for (let i = 0; i < 80; i++) {
+        particles.push({
+          x,
+          y,
+          vx: Math.cos(i) * Math.random() * 4,
+          vy: Math.sin(i) * Math.random() * 4,
+          alpha: 1,
+          color: colores[Math.floor(Math.random() * colores.length)]
+        });
+      }
+    }
+
+    function animarFuegos() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      particles.forEach((p, index) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.alpha -= 0.015;
+
+        if (p.alpha <= 0) {
+          particles.splice(index, 1);
+        } else {
+          ctx.globalAlpha = p.alpha;
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      });
+
+      ctx.globalAlpha = 1;
+
+      if (fireworksActive) {
+        requestAnimationFrame(animarFuegos);
+      }
+    }
+
+    function iniciarFuegosArtificiales() {
+      if (fireworksActive) return;
+      fireworksActive = true;
+      setInterval(crearFuegoArtificial, 800);
+      animarFuegos();
+    }
+
+    function actualizarCuentaRegresiva() {
+      const ahora = new Date().getTime();
+      const diferencia = fechaObjetivo - ahora;
+
+      if (diferencia <= 0) {
+        contador.innerHTML = "🎉 ¡Feliz Año Nuevo 2027! 🎉";
+        iniciarFuegosArtificiales();
+        return;
+      }
+
+      const dias = Math.floor(diferencia / (1000 * 60 * 60 * 24));
+      const horas = Math.floor((diferencia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutos = Math.floor((diferencia % (1000 * 60 * 60)) / (1000 * 60));
+      const segundos = Math.floor((diferencia % (1000 * 60)) / 1000);
+
+      contador.innerHTML =
+        `${dias} días, ${horas} horas, ${minutos} minutos, ${segundos} segundos`;
+    }
+
+    setInterval(actualizarCuentaRegresiva, 1000);
+    actualizarCuentaRegresiva();
+
+    function cerrarAviso1() {
+      const aviso = document.getElementById("aviso1");
+      aviso.style.display = "none";
+      aviso.dispatchEvent(new Event("cerrado"));
+    }
+
+    window.addEventListener("load", () => {
+      document.getElementById("aviso1").style.display = "flex";
+    });
+  </script>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="js/conexion.js"></script>
@@ -459,6 +567,7 @@
       function mostrarAnuncios(lista) {
         let i = 0;
         const overlay = el('div', 'aviso');
+        overlay.style.display = 'flex';
         overlay.setAttribute('role', 'dialog');
         overlay.setAttribute('aria-modal', 'true');
         overlay.setAttribute('aria-label', 'Anuncio de la parroquia');
@@ -522,17 +631,12 @@
         } catch (e) { console.error('No se pudieron cargar los anuncios', e); }
       }
 
-      // Si el aviso del foro está visible, los anuncios salen cuando se cierre.
       document.addEventListener('DOMContentLoaded', () => {
-        const foro = document.getElementById('aviso');
-        const visible = foro && getComputedStyle(foro).display !== 'none';
-        if (!visible) return cargar();
-        new MutationObserver((_, obs) => {
-          if (getComputedStyle(foro).display === 'none') { obs.disconnect(); cargar(); }
-        }).observe(foro, { attributes: true, attributeFilter: ['style'] });
+        const cuenta = document.getElementById('aviso1');
+        if (!cuenta) return cargar();
+        cuenta.addEventListener('cerrado', cargar, { once: true });
       });
     })();
   </script>
-
 </body>
 </html>
